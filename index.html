@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focinho Feliz — Banho & Tosa</title>
+<style>
+  :root{
+    --turq:#2EC4C6;
+    --turq-deep:#1F9EA0;
+    --coral:#FF7D5C;
+    --yellow:#FFC93C;
+    --navy:#1E2A3A;
+    --cream:#FFF9EF;
+    --paper:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Segoe UI', Arial, sans-serif;color:var(--navy);background:var(--cream);}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 6vw;}
+
+  header{padding:24px 6vw;display:flex;justify-content:space-between;align-items:center;}
+  .logo{font-size:1.4rem;font-weight:900;}
+  .logo span{color:var(--coral);}
+  .navlinks{display:none;gap:28px;font-weight:700;font-size:.9rem;}
+  @media(min-width:780px){.navlinks{display:flex;}}
+  .nav-cta{background:var(--navy);color:#fff;font-weight:800;padding:11px 22px;border-radius:50px;font-size:.85rem;}
+
+  /* ===== bento hero ===== */
+  .bento{
+    display:grid;grid-template-columns:1fr;gap:16px;padding:10px 6vw 60px;max-width:1160px;margin:0 auto;
+  }
+  @media(min-width:820px){
+    .bento{grid-template-columns:repeat(6,1fr);grid-auto-rows:110px;}
+  }
+  .cell{border-radius:28px;padding:32px;position:relative;overflow:hidden;}
+  .cell-hero{
+    background:var(--turq);color:#fff;
+    grid-column:span 4;grid-row:span 3;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .cell-hero h1{font-size:clamp(2rem,4.5vw,2.9rem);font-weight:900;line-height:1.1;margin-bottom:16px;}
+  .cell-hero p{opacity:.92;font-size:1rem;max-width:400px;margin-bottom:24px;}
+  .cell-hero .btn{display:inline-block;background:var(--navy);color:#fff;padding:14px 28px;border-radius:50px;font-weight:800;font-size:.9rem;width:fit-content;}
+
+  .cell-img{
+    grid-column:span 2;grid-row:span 3;
+    background:repeating-linear-gradient(45deg,#e8ddc8,#e8ddc8 12px,#ddd0b8 12px,#ddd0b8 24px);
+  }
+  .cell-img img{width:100%;height:100%;object-fit:cover;}
+
+  .cell-stat{
+    background:var(--yellow);grid-column:span 2;grid-row:span 1;
+    display:flex;flex-direction:column;justify-content:center;padding:24px;
+  }
+  .cell-stat h3{font-size:1.8rem;font-weight:900;}
+  .cell-stat p{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.75;}
+
+  .cell-coral{background:var(--coral);color:#fff;grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:center;}
+  .cell-coral .ic{font-size:2rem;margin-bottom:10px;}
+  .cell-coral h4{font-size:1.15rem;font-weight:800;margin-bottom:6px;}
+  .cell-coral p{font-size:.85rem;opacity:.92;line-height:1.5;}
+
+  .cell-navy{background:var(--navy);color:#fff;grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:center;}
+  .cell-navy .ic{font-size:2rem;margin-bottom:10px;}
+  .cell-navy h4{font-size:1.15rem;font-weight:800;margin-bottom:6px;}
+  .cell-navy p{font-size:.85rem;opacity:.8;line-height:1.5;}
+
+  section{padding:60px 6vw;}
+  .section-title{text-align:center;margin-bottom:44px;}
+  .section-title span.eyebrow{
+    display:inline-block;background:rgba(46,196,198,.12);color:var(--turq-deep);
+    padding:6px 16px;border-radius:30px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  }
+  .section-title h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:900;margin-top:14px;}
+
+  /* ===== services: pill-shaped rows ===== */
+  .serv-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:14px;}
+  .serv-row{
+    background:var(--paper);border-radius:20px;padding:22px 28px;
+    display:flex;justify-content:space-between;align-items:center;
+    box-shadow:0 4px 14px rgba(30,42,58,.06);
+  }
+  .serv-row .l{display:flex;gap:16px;align-items:center;}
+  .serv-row .ic{font-size:1.5rem;background:var(--yellow);width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .serv-row h4{font-size:1.05rem;font-weight:800;}
+  .serv-row p{font-size:.82rem;opacity:.6;}
+  .serv-row .price{font-weight:900;color:var(--turq-deep);font-size:1.1rem;white-space:nowrap;}
+
+  /* ===== reviews: rounded card carousel ===== */
+  .review-row{display:flex;gap:18px;overflow-x:auto;max-width:1160px;margin:0 auto;padding-bottom:10px;}
+  .review-card{
+    flex:0 0 260px;background:var(--paper);border-radius:24px;padding:26px;
+    box-shadow:0 4px 14px rgba(30,42,58,.06);
+  }
+  .review-card .stars{color:var(--yellow);margin-bottom:10px;}
+  .review-card p{font-size:.88rem;opacity:.75;line-height:1.6;font-style:italic;}
+
+  /* ===== info: rounded split card ===== */
+  .info-card{
+    background:var(--navy);color:#fff;border-radius:32px;max-width:1000px;margin:0 auto;
+    display:grid;grid-template-columns:1fr;overflow:hidden;
+  }
+  @media(min-width:780px){.info-card{grid-template-columns:1fr 1fr;}}
+  .info-half{padding:44px 36px;}
+  .info-half:first-child{background:rgba(255,255,255,.04);}
+  .info-row{margin-bottom:20px;}
+  .info-row strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--yellow);margin-bottom:4px;}
+  .info-row span{font-size:.95rem;opacity:.9;}
+  .hours-line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.9rem;}
+  .hours-line:last-child{border:none;}
+  .closed{color:var(--coral);font-weight:700;}
+
+  .cta-final{text-align:center;padding:70px 6vw;}
+  .cta-final h2{font-size:clamp(1.6rem,4.5vw,2.4rem);font-weight:900;margin-bottom:24px;}
+  .cta-final .btn{display:inline-block;background:var(--coral);color:#fff;padding:16px 34px;border-radius:50px;font-weight:800;font-size:.95rem;}
+
+  footer{text-align:center;padding:36px 6vw;}
+  footer .logo{margin-bottom:8px;}
+  footer p{opacity:.55;font-size:.85rem;margin-top:4px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Focinho<span> Feliz</span></div>
+  <div class="navlinks">
+    <a href="#servicos">Serviços</a>
+    <a href="#infos">Localização</a>
+  </div>
+  <a class="nav-cta" href="#infos">Agendar</a>
+</header>
+
+<div class="bento">
+  <div class="cell cell-hero">
+    <h1>Seu pet limpinho, feliz e cheiroso 🐾</h1>
+    <p>Banho, tosa e cuidados especiais, com todo carinho que seu bichinho merece.</p>
+    <a class="btn" href="#infos">Agendar horário</a>
+  </div>
+  <div class="cell cell-img"><img src="foto-pet1.jpg" alt="Pet feliz após banho e tosa"></div>
+  <div class="cell cell-stat"><h3>4.9 ★</h3><p>Avaliação dos tutores</p></div>
+  <div class="cell cell-stat" style="background:var(--turq);color:#fff;"><h3>+50</h3><p>Pets atendidos</p></div>
+  <div class="cell cell-coral">
+    <div class="ic">🛁</div>
+    <h4>Banho especial</h4>
+    <p>Produtos hipoalergênicos, secagem cuidadosa.</p>
+  </div>
+  <div class="cell cell-navy">
+    <div class="ic">✂️</div>
+    <h4>Tosa na tesoura</h4>
+    <p>Acabamento no capricho, do seu jeito.</p>
+  </div>
+</div>
+
+<section id="servicos">
+  <div class="section-title">
+    <span class="eyebrow">Serviços</span>
+    <h2>Cuidados pensados pro seu pet</h2>
+  </div>
+  <div class="serv-list">
+    <div class="serv-row">
+      <div class="l"><div class="ic">🛁</div><div><h4>Banho</h4><p>Cães e gatos de pequeno a grande porte</p></div></div>
+      <div class="price">R$ 40</div>
+    </div>
+    <div class="serv-row">
+      <div class="l"><div class="ic">✂️</div><div><h4>Tosa higiênica</h4><p>Rápida e confortável pro seu pet</p></div></div>
+      <div class="price">R$ 25</div>
+    </div>
+    <div class="serv-row">
+      <div class="l"><div class="ic">💇</div><div><h4>Tosa na tesoura</h4><p>Acabamento personalizado</p></div></div>
+      <div class="price">R$ 65</div>
+    </div>
+    <div class="serv-row">
+      <div class="l"><div class="ic">👂</div><div><h4>Limpeza de ouvido</h4><p>Cuidado extra de higiene</p></div></div>
+      <div class="price">R$ 15</div>
+    </div>
+    <div class="serv-row">
+      <div class="l"><div class="ic">💅</div><div><h4>Corte de unhas</h4><p>Rápido, seguro e sem estresse</p></div></div>
+      <div class="price">R$ 15</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <span class="eyebrow">Avaliações</span>
+    <h2>O que os tutores dizem</h2>
+  </div>
+  <div class="review-row">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Hora marcada e pontualidade no atendimento! São bem carinhosos com os pets."</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Profissionais muito bons e atentos às necessidades de cada pet."</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Meu cachorro tinha muito medo de banho e aqui ele ficou tranquilo, sem estresse."</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Voltou limpinho, cheiroso e super bem cuidado. Virou cliente fiel!"</p>
+    </div>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="section-title">
+    <span class="eyebrow">Informações</span>
+    <h2>Endereço e horário</h2>
+  </div>
+  <div class="info-card">
+    <div class="info-half">
+      <div class="info-row"><strong>Endereço</strong><span>Rua dos Ipês, 145 — Vila Nova, Recife - PE, 52020-030</span></div>
+      <div class="info-row"><strong>Telefone / WhatsApp</strong><span>(81) 9 9345-6120</span></div>
+      <div class="info-row"><strong>Agendamento</strong><span>Recomendado agendar com antecedência</span></div>
+    </div>
+    <div class="info-half">
+      <div class="hours-line"><span>Segunda-feira</span><span class="closed">Fechado</span></div>
+      <div class="hours-line"><span>Terça a sexta</span><span>9h – 17h</span></div>
+      <div class="hours-line"><span>Sábado</span><span>9h – 17h</span></div>
+      <div class="hours-line"><span>Domingo</span><span class="closed">Fechado</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-final">
+  <h2>Marca um horário pro seu pet 🐶🐱</h2>
+  <a class="btn" href="#infos">Ver localização</a>
+</div>
+
+<footer>
+  <div class="logo">Focinho<span style="color:var(--coral);"> Feliz</span></div>
+  <p>Rua dos Ipês, 145 — Recife - PE</p>
+  <p>Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>
